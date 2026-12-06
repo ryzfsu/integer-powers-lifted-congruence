@@ -3,6 +3,9 @@
 Ruiyi Zhang
 
 DOI: [10.5281/zenodo.24890069](https://doi.org/10.5281/zenodo.24890069)  
+Lean (Palomar): [PALOMAR-2026-12-06-000051](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000051), verified at commit
+[`2ffc958dd2a4824a1190ab73debbe04197b0f117`](https://github.com/ryzfsu/integer-powers-lifted-congruence/tree/2ffc958dd2a4824a1190ab73debbe04197b0f117) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)  
 Lean formalization of Theorem 1.1. [Lean package](lean/) · [PDF](main.pdf) · [LaTeX source](source/)
 
 We study sums and differences of two integer powers that equal a power of a prime times a bounded cofactor. A congruence test gives a prescribed ratio for the two exponents in every compatible solution that reaches the tested depth. When the cofactor is at most the prime, at most one compatible exponent pair reaches that depth.
@@ -64,6 +67,7 @@ If there is no positive $`n`$ with $`(A^a/B^b)^n\equiv\sigma\pmod p`$, every com
 
 ## Lean formalization
 
+The Palomar registry entry [PALOMAR-2026-12-06-000051](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000051) registers commit 2ffc958dd2a4824a1190ab73debbe04197b0f117 of the `palomar` branch.
 Theorem 1.1 is `LiftedCongruence.main : LiftedCongruence.MainStatement`. The type states a
 sufficient congruence criterion for a prescribed primitive direction. The
 least index uses the original bases and is conditional on reaching the lifted
