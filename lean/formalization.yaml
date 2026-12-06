@@ -46,10 +46,12 @@ sources:
   - title: "A lifted congruence for sums and differences of integer powers"
     authors: ["Ruiyi Zhang"]
     type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24890069"
     license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24890070"
     relationship: "formalizes"
     author_endorsement: "participated"
-    note: "Theorem 1.1 and the immediately following no-hit corollary."
+    note: "The paper is published on Zenodo; the main result is Theorem 1.1 with the immediately following no-hit corollary."
   - title: "An upper bound for log c in the abc conjecture with exponent 2/9"
     authors: ["Ruiyi Zhang"]
     type: "paper"

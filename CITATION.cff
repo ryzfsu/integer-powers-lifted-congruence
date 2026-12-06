@@ -9,6 +9,8 @@ authors:
     orcid: "https://orcid.org/0009-0003-3110-8524"
 version: "1.0.0"
 date-released: 2026-12-05
+doi: 10.5281/zenodo.24890069
+url: "https://doi.org/10.5281/zenodo.24890069"
 repository-code: "https://github.com/ryzfsu/integer-powers-lifted-congruence"
 license:
   - Apache-2.0
@@ -22,3 +24,7 @@ preferred-citation:
       affiliation: Independent Researcher
       orcid: "https://orcid.org/0009-0003-3110-8524"
   year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24890069
+  url: "https://doi.org/10.5281/zenodo.24890069"

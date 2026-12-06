@@ -2,7 +2,7 @@
 
 Ruiyi Zhang
 
-DOI: Pending Zenodo reservation.  
+DOI: [10.5281/zenodo.24890069](https://doi.org/10.5281/zenodo.24890069)  
 Lean formalization of Theorem 1.1. [Lean package](lean/) · [PDF](main.pdf) · [LaTeX source](source/)
 
 We study sums and differences of two integer powers that equal a power of a prime times a bounded cofactor. A congruence test gives a prescribed ratio for the two exponents in every compatible solution that reaches the tested depth. When the cofactor is at most the prime, at most one compatible exponent pair reaches that depth.
@@ -86,13 +86,16 @@ manifest. The paper cites a frozen Lean archive with SHA-256
 ## Citation
 
 Ruiyi Zhang, *A lifted congruence for sums and differences of integer powers*,
-preprint, 2026.
+preprint, Zenodo, 2026. https://doi.org/10.5281/zenodo.24890069
 
 ```bibtex
 @misc{zhang2026liftedcongruence,
   author = {Zhang, Ruiyi},
   title  = {A lifted congruence for sums and differences of integer powers},
-  year   = {2026},
-  note   = {Preprint}
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.24890069},
+  url       = {https://doi.org/10.5281/zenodo.24890069}
 }
 ```
