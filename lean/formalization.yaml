@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A lifted congruence for sums and differences of integer powers"
+  description: |-
+    We formalize Theorem 1.1 on signed differences |A^y − σB^z| = tp^x of
+    multiplicatively independent integers A,B ≥ 2 at a prime p ≥ 5 with
+    p ∤ AB. Write P = log p, Q = log A and R = log B. The two real parameters
+    κ,λ ≥ 1 satisfy P/κ ≤ Q ≤ κP and P/κ ≤ R ≤ κP. The variables x,y,z,t are positive integers,
+    p ∤ t and t ≤ p^λ. Choose signs σ,u,v in {−1,1}, ν in {1,2}, and a
+    coprime positive integer direction (a,b). Compatibility means
+    (σu^yv^z)^ν = 1 and is automatic for ν = 2.
+
+    Let U = (uA)^ν, V = (vB)^ν, g be the order of the residue subgroup they
+    generate modulo p, d₀ = min(v_p(U^g − 1), v_p(V^g − 1)), m = max(a,b),
+    h be the order of U^a/V^b modulo p, and j = v_p(U^(ah) − V^(bh)).
+    Write Z = 10 if p^9 > 12000e ν²κ³ and Z = max(10, 2 + 2 log(120e ν²κ³))
+    otherwise. Set C = 60ν²κ³Z², D = 1.4·30^5·2^(9/2) and K = κλ + Dκ³P.
+    The cutoff M₀ is max(Cg, 2κλ) for σ = −1 and max(Cg, 4K(1 + log(2K)))
+    for σ = 1. Assume g p^max(0,j−d₀) > hmM₀.
+
+    Each compatible solution has x < j or has (y,z) = n(a,b) for a positive
+    integer n with h ∣ n, (A^a/B^b)^n ≡ σ (mod p), and x = j + v_p(n/h).
+    Every compatible solution satisfies xP ≤ hm max(Q,R) + log 2 + log t.
+    When t ≤ p, it also satisfies x ≤ j and xP ≤ hm max(Q,R) + log 2.
+    In that case, if x ≥ j, (y,z) = n₀(a,b), where n₀ is the least positive
+    index with (A^a/B^b)^n₀ ≡ σ (mod p). If no positive index has this sign,
+    only x < j can occur, for any permitted cofactor. For a real 0 < ρ < 1,
+    set S = exp((log g)^ρ). If hm ≤ PS, then
+    xP ≤ [κ³ + (1 + λ)κ²]QRS.
+  authors:
+    - name: "Ruiyi Zhang"
+      github: "ryzfsu"
+      orcid: "0009-0003-3110-8524"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Ruiyi Zhang"
+      github: "ryzfsu"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D61", "11J86"]
+
+sources:
+  - title: "A lifted congruence for sums and differences of integer powers"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    license: "CC-BY-4.0"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Theorem 1.1 and the immediately following no-hit corollary."
+  - title: "An upper bound for log c in the abc conjecture with exponent 2/9"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24405683"
+    location: "https://zenodo.org/records/24405684"
+    relationship: "background"
+    note: "The real and p-adic two-logarithm estimates supply inputs F1–F3."
+
+related_formalizations:
+  - id: "https://github.com/ryzfsu/abc-log-bound-two-ninths/tree/e10c67b33dda8d5c97d6f275d9644a3be7438ee2"
+    relationship: "builds-on"
+    note: "The bundled subset provides the real and p-adic interpolation estimates. Three upstream documentation comments differ."
+
+status:
+  scope: >-
+    LiftedCongruence.main proves the four conclusions of Theorem 1.1. LiftedCongruence.Main
+    also proves compatibility for the squared presentation and the no-hit
+    consequence. LiftedCongruence.IntegerBoxCounts checks the finite table counts and
+    Euler lifting identities. The independent verifier challenge contains
+    one deliberate theorem placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LiftedCongruence.main"
+      file: "LiftedCongruence/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex (OpenAI)"
+      tool_setup: "GPT-6 Astra carried out the Lean formalization and numerical checks."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    In each of two independent blind rounds, Codex (OpenAI, GPT-6.2 Astra),
+    Antigravity (Google, Gemini 4 Carbon) and Claude Code (Anthropic,
+    Claude Opus 5.5) reviewed the mathematical proofs and checked Theorem 1.1
+    against the Lean proof archive. The Astra referee also independently
+    recomputed the five finite certificate tables. An earlier Antigravity
+    review used Gemini 4 Neon. Claude Code checked the proofs and references,
+    and the author checked the proof and references. Lean kernel replay
+    checked the formal proof, and Comparator checked the separately compiled
+    Challenge against the Solution export.
+
+alignment:
+  namespace: "LiftedCongruence"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "LiftedCongruence.main"
+      module: "LiftedCongruence.Main"
+      status: "proved"
+    - source: "The no-hit corollary after Theorem 1.1"
+      lean: "LiftedCongruence.shallow_of_no_sign_hit"
+      module: "LiftedCongruence.Main"
+      status: "proved"
