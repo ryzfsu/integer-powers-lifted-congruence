@@ -1,0 +1,15 @@
+A lifted congruence for sums and differences of integer powers
+
+Copyright (c) 2026 Ruiyi Zhang. All rights reserved.
+This Lean package is licensed under the Apache License, Version 2.0.
+See LICENSE for the complete terms.
+
+The AbcTwoNinths directory contains work from Ruiyi Zhang,
+An upper bound for log c in the abc conjecture with exponent 2/9.
+Copyright (c) 2026 Ruiyi Zhang. All rights reserved.
+The bundled source comes from revision e10c67b33dda8d5c97d6f275d9644a3be7438ee2
+of https://github.com/ryzfsu/abc-log-bound-two-ninths and retains its
+Apache-2.0 license.
+The bundled subset preserves its archived proof code, with earlier
+documentation in ClearedMinorLogBound, CoprimeTwoLogarithmEstimate,
+and VariableRadiusLogarithmEstimate.
